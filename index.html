@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KC/KT Transition Plan - CBX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            --cbx-pink: #D9006C;
+            --cbx-blue: #0A2342;
+        }
+        .text-cbx-pink { color: var(--cbx-pink); }
+        .bg-cbx-pink { background-color: var(--cbx-pink); }
+        .border-cbx-pink { border-color: var(--cbx-pink); }
+        .bg-cbx-blue { background-color: var(--cbx-blue); }
+        .text-cbx-blue { color: var(--cbx-blue); }
+
+        /* Custom styles for the timeline */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #e5e7eb; /* gray-200 */
+            border-radius: 2px;
+        }
+        .timeline-item {
+            position: relative;
+            width: 50%;
+        }
+        .timeline-item:nth-child(odd) {
+            padding-right: 2rem;
+            left: 0;
+        }
+        .timeline-item:nth-child(even) {
+            padding-left: 2rem;
+            left: 50%;
+        }
+        .timeline-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -8px;
+            transform: translateY(-50%);
+            border-style: solid;
+            border-width: 8px 0 8px 8px;
+            border-color: transparent transparent transparent white;
+        }
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -8px;
+            transform: translateY(-50%);
+            border-style: solid;
+            border-width: 8px 8px 8px 0;
+            border-color: transparent white transparent transparent;
+        }
+        @media (max-width: 768px) {
+            .timeline-container::before {
+                left: 20px;
+                transform: translateX(0);
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 4rem;
+                padding-right: 1rem;
+                left: 0 !important;
+            }
+            .timeline-item:nth-child(even) {
+                padding-left: 4rem;
+            }
+            .timeline-icon {
+                left: 20px;
+            }
+            .timeline-item .timeline-content::after {
+                left: -8px !important;
+                right: auto !important;
+                border-width: 8px 8px 8px 0 !important;
+                border-color: transparent white transparent transparent !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="max-w-5xl mx-auto p-4 md:p-8">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <div class="inline-block bg-cbx-blue text-white font-bold text-2xl px-4 py-2 rounded-lg mb-2">
+                CBX
+            </div>
+            <h1 class="text-4xl font-bold text-gray-800">Seamless Transition Plan</h1>
+            <p class="text-xl text-gray-600 mt-2">Knowledge Capture & Transfer (KC/KT) Proposal</p>
+        </header>
+
+        <!-- Summary Section -->
+        <div class="bg-white p-8 rounded-xl shadow-lg mb-12 border border-gray-200">
+            <h2 class="text-2xl font-bold text-cbx-blue mb-4">Proposal Summary</h2>
+            <p class="text-gray-700 leading-relaxed">
+                This proposal outlines a proactive KC/KT plan to ensure a seamless transition for the new role. By leveraging remote collaboration before the physical start date of October 13th, we can guarantee business continuity, preserve critical operational knowledge from the departing team member, and significantly shorten the onboarding curve. This strategy bridges the gap between the outgoing employee's departure and the new hire's arrival, mitigating risks of information loss.
+            </p>
+        </div>
+
+        <!-- Roadmap Section -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-cbx-blue mb-12">Transition Roadmap</h2>
+            <div class="relative timeline-container mx-auto">
+                <!-- Item 1: Contract & Setup -->
+                <div class="timeline-item mb-8">
+                    <div class="timeline-icon bg-cbx-pink text-white w-12 h-12 rounded-full flex items-center justify-center shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+                          <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                          <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="timeline-content bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                        <p class="font-bold text-cbx-pink">Sept 1 - 2</p>
+                        <h3 class="font-semibold text-lg mb-1 text-cbx-blue">Phase 1: Official Onboarding</h3>
+                        <p class="text-sm text-gray-600">Sign contract and receive all necessary credentials, email, and system access to facilitate immediate <strong>remote integration</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Knowledge Capture -->
+                <div class="timeline-item mb-8">
+                     <div class="timeline-icon bg-cbx-pink text-white w-12 h-12 rounded-full flex items-center justify-center shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+                          <path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-2-.894l-2 1z" />
+                        </svg>
+                    </div>
+                    <div class="timeline-content bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                        <p class="font-bold text-cbx-pink">Sept 3 - 12</p>
+                        <h3 class="font-semibold text-lg mb-1 text-cbx-blue">Phase 2: Deep Dive Knowledge Capture</h3>
+                        <p class="text-sm text-gray-600">Conduct structured, recorded sessions (6+ hours) with the departing employee to capture daily tasks, processes, and key knowledge. Edit recordings into a permanent position tutorial.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Asynchronous Learning -->
+                <div class="timeline-item mb-8">
+                     <div class="timeline-icon bg-cbx-pink text-white w-12 h-12 rounded-full flex items-center justify-center shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM4.332 8.027a6.012 6.012 0 011.912-2.706C6.512 5.72 6.974 6 7.5 6A1.5 1.5 0 019 7.5V8a2 2 0 004 0 2 2 0 011.523-1.943A5.977 5.977 0 0116 10c0 .34-.028.675-.083 1H15a2 2 0 00-2 2v1.268A5.976 5.976 0 0110 16c-.34 0-.675-.028-1-.083V15a2 2 0 00-2-2H6a2 2 0 01-2-2v-1.268A5.977 5.977 0 014 10c0-.34.028-.675.083-1H4.09a2.25 2.25 0 00-1.006.368 6.012 6.012 0 011.248-2.341z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="timeline-content bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                        <p class="font-bold text-cbx-pink">Sept 22 - Oct 3</p>
+                        <h3 class="font-semibold text-lg mb-1 text-cbx-blue">Phase 3: Asynchronous Learning & Prep</h3>
+                        <p class="text-sm text-gray-600">Utilize the created video tutorials and documentation for self-paced learning. Prepare questions and familiarize with workflows remotely.</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: On-site Integration -->
+                <div class="timeline-item">
+                     <div class="timeline-icon bg-cbx-pink text-white w-12 h-12 rounded-full flex items-center justify-center shadow-md">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="timeline-content bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                        <p class="font-bold text-cbx-pink">Oct 13</p>
+                        <h3 class="font-semibold text-lg mb-1 text-cbx-blue">Phase 4: Full On-Site Integration</h3>
+                        <p class="text-sm text-gray-600">Arrive on-site fully prepared, with foundational knowledge established, ready to contribute effectively from day one.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Milestones Section -->
+        <div class="mb-12">
+             <h2 class="text-3xl font-bold text-center text-cbx-blue mb-8">Expected Milestones</h2>
+             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Milestone 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 flex items-start space-x-4">
+                    <div class="flex-shrink-0"><div class="bg-cbx-pink text-white rounded-full h-10 w-10 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div></div>
+                    <div><h3 class="font-semibold text-gray-800">Complete Knowledge Capture</h3><p class="text-gray-600 text-sm">A permanent and reusable knowledge base for the role is created.</p></div>
+                </div>
+                <!-- Milestone 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 flex items-start space-x-4">
+                     <div class="flex-shrink-0"><div class="bg-cbx-pink text-white rounded-full h-10 w-10 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div></div>
+                    <div><h3 class="font-semibold text-gray-800">Soft & Seamless Transition</h3><p class="text-gray-600 text-sm">Ensure operational continuity with no disruption to team workflows.</p></div>
+                </div>
+                <!-- Milestone 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 flex items-start space-x-4">
+                     <div class="flex-shrink-0"><div class="bg-cbx-pink text-white rounded-full h-10 w-10 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div></div>
+                    <div><h3 class="font-semibold text-gray-800">Preserve Critical Information</h3><p class="text-gray-600 text-sm">Prevent the loss of vital, undocumented knowledge and contacts.</p></div>
+                </div>
+                <!-- Milestone 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 flex items-start space-x-4">
+                     <div class="flex-shrink-0"><div class="bg-cbx-pink text-white rounded-full h-10 w-10 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div></div>
+                    <div><h3 class="font-semibold text-gray-800">Accelerated Acclimatization</h3><p class="text-gray-600 text-sm">Arrive familiar with processes, culture, and key personnel.</p></div>
+                </div>
+                <!-- Milestone 5 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 flex items-start space-x-4">
+                     <div class="flex-shrink-0"><div class="bg-cbx-pink text-white rounded-full h-10 w-10 flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg></div></div>
+                    <div><h3 class="font-semibold text-gray-800">Minimized Learning Curve</h3><p class="text-gray-600 text-sm">Achieve a high level of productivity in a much shorter timeframe.</p></div>
+                </div>
+             </div>
+        </div>
+        
+        <!-- Risks & Mitigation Section -->
+        <div class="bg-white p-8 rounded-xl shadow-lg mt-12 border border-gray-200">
+            <h2 class="text-2xl font-bold text-cbx-blue mb-6">Potential Risks & Mitigation</h2>
+            <div class="space-y-6">
+                <!-- Risk 1 -->
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="md:w-1/3">
+                        <h3 class="font-semibold text-red-600">Risk:</h3>
+                        <p class="text-gray-700">Limited availability of the departing employee during the KC phase.</p>
+                    </div>
+                    <div class="md:w-2/3 md:border-l md:pl-4 border-gray-200">
+                        <h3 class="font-semibold text-green-600">Mitigation:</h3>
+                        <p class="text-gray-700">Prioritize and schedule the most critical knowledge capture sessions first. Use a detailed agenda to maximize efficiency in every meeting.</p>
+                    </div>
+                </div>
+                <!-- Risk 2 -->
+                 <div class="flex flex-col md:flex-row gap-4 pt-6 border-t border-gray-200">
+                    <div class="md:w-1/3">
+                        <h3 class="font-semibold text-red-600">Risk:</h3>
+                        <p class="text-gray-700">Technical issues with remote access or session recording.</p>
+                    </div>
+                    <div class="md:w-2/3 md:border-l md:pl-4 border-gray-200">
+                        <h3 class="font-semibold text-green-600">Mitigation:</h3>
+                        <p class="text-gray-700">Coordinate with CBX IT to test all systems and credentials 24 hours before the first KC session to ensure stability and functionality.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hiring Proposal Section -->
+        <div class="bg-white p-8 rounded-xl shadow-lg mt-12 border border-gray-200">
+            <h2 class="text-2xl font-bold text-cbx-blue mb-4">Hiring Proposal</h2>
+            <p class="text-gray-700 leading-relaxed">
+                The hiring will take place on September 1st, with the understanding that government registration will be pending until after October 3rd, the date I can officially separate from my current employment.
+            </p>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-12">
+            <p class="text-xs text-gray-500">
+                This document is the intellectual property of Paola Carvajal and is intended solely for the meeting with Eduardo Schutte. It may not be reproduced, distributed, or used for any other purpose without express written consent.
+            </p>
+        </footer>
+        
+    </div>
+</body>
+</html>

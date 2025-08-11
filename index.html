@@ -35,19 +35,25 @@
             width: 50%;
         }
         .timeline-item:nth-child(odd) {
-            padding-right: 2rem;
+            padding-right: 4rem; /* Increased padding for spacing */
             left: 0;
         }
         .timeline-item:nth-child(even) {
-            padding-left: 2rem;
+            padding-left: 4rem; /* Increased padding for spacing */
             left: 50%;
         }
         .timeline-icon {
             position: absolute;
             top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
             z-index: 10;
+        }
+        .timeline-item:nth-child(odd) .timeline-icon {
+            right: 0;
+            transform: translate(50%, -50%);
+        }
+        .timeline-item:nth-child(even) .timeline-icon {
+            left: 0;
+            transform: translate(-50%, -50%);
         }
         .timeline-item:nth-child(odd) .timeline-content::after {
             content: '';
@@ -71,8 +77,8 @@
         }
         @media (max-width: 768px) {
             .timeline-container::before {
-                left: 20px;
-                transform: translateX(0);
+                left: 24px; /* Adjusted for icon size */
+                transform: translateX(-50%);
             }
             .timeline-item {
                 width: 100%;
@@ -84,7 +90,15 @@
                 padding-left: 4rem;
             }
             .timeline-icon {
-                left: 20px;
+                left: 24px;
+                transform: translate(-50%, -50%);
+            }
+            /* Override desktop-specific rules for mobile */
+            .timeline-item:nth-child(odd) .timeline-icon,
+            .timeline-item:nth-child(even) .timeline-icon {
+                left: 24px;
+                right: auto;
+                transform: translate(-50%, -50%);
             }
             .timeline-item .timeline-content::after {
                 left: -8px !important;
@@ -256,3 +270,4 @@
     </div>
 </body>
 </html>
+
